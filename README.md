@@ -1,2 +1,3 @@
 # spdin.github.io
-I created this website as resume to show my job experience and expertise
+
+Personal landing page for Saripudin, Principal AI Engineer. One static page (`index.html`, inline CSS and JS) served by GitHub Pages.

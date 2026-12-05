@@ -1,142 +1,187 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Saripudin - Resume</title>
-
-<meta name="viewport" content="width=device-width"/>
-<meta name="description" content="The Curriculum Vitae of Saripudin."/>
 <meta charset="UTF-8">
-
-<link type="text/css" rel="stylesheet" href="style.css">
-<link href='http://fonts.googleapis.com/css?family=Rokkitt:400,700|Lato:400,300' rel='stylesheet' type='text/css'>
-
-<!--[if lt IE 9]>
-<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saripudin</title>
+<meta name="description" content="Saripudin, Principal AI Engineer. Builds AI agents for document-heavy work, with a focus on evaluation and privacy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site of an engineer: calm, exact, a little dry
+   IDEA a control-systems block diagram: his first field, and how he thinks about agents (a loop closed by evaluation)
+   PICTURE the feedback loop drawn large: documents, orchestrator, sub-agents, result, evaluator feeding back to the summing junction
+   COLOUR black and white plus one mint field; at night black ground with mint as ink
+   TYPE Space Grotesk 700 for names and headings, Inter for text
+   LAYOUT laptop: mint field left with name, role, links; white right with the loop. Phone: name, loop, links stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f1f1ef);--soft:light-dark(#4a4a48,#a9aba8);--line:light-dark(#d9d9d6,#2a2b2a);--field:light-dark(#b8f5d0,#0f2419);--fink:light-dark(#0b0b0b,#b8f5d0);--mint:#b8f5d0;--card:light-dark(#f6f6f4,#141514)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--ink);color:var(--bg);font-size:13px;padding:8px max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav b{font-family:"Space Grotesk",sans-serif;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.id{background:var(--field);color:var(--fink);padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.id img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--fink)}
+.id h1{font-size:clamp(44px,6vw,72px)}
+.role{font:500 20px/1.3 "Space Grotesk",sans-serif;margin:0}
+.id p{margin:0;max-width:34em;color:var(--fink)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--fink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover,.links a:focus-visible{background:var(--fink);color:var(--field);outline:none}
+.loop{padding:clamp(20px,3vw,40px) max(4vw,16px);display:flex;flex-direction:column;gap:10px}
+.fig{position:relative;min-height:340px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:15px;color:var(--soft);margin:0;max-width:40em}
+svg text{font:500 14px Inter,sans-serif;fill:var(--ink)}
+svg .t{font-family:"Space Grotesk",sans-serif;font-weight:700}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.lede{color:var(--soft);max-width:44em;margin:0 0 28px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.area h3{font-size:21px;margin-bottom:8px}
+.area p{margin:0;color:var(--soft)}
+.area .k{display:block;font-size:13px;color:var(--soft);margin-top:12px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);border-top:1px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.now::before{background:var(--mint);border-color:var(--ink)}
+.tl time{font-size:14px;color:var(--soft);white-space:nowrap}
+.tl h3{font-size:20px;margin:2px 0 6px}
+.tl p{margin:0;color:var(--soft);max-width:40em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tools li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,5vw,72px);border-top:1px solid var(--line)}
+footer{background:var(--field);color:var(--fink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer h2{margin:0}
+footer small{display:block;font-size:13px;margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
 </head>
-<body id="top">
-<div id="cv" class="instaFade">
-	<div class="mainDetails">
-		<div id="headshot" class="quickFade">
-			<img src="img/p.jpeg" alt="Saripudin" />
-		</div>
+<body>
+<nav aria-label="Sections"><b>Saripudin</b><a href="#work">Work</a><a href="#path">Path</a><a href="#toolbox">Toolbox</a><a href="#contact">Contact</a></nav>
 
-		<div id="name">
-			<h1 class="quickFade delayTwo">Saripudin</h1>
-			<h2 class="quickFade delayThree">AI Engineer</h2>
-		</div>
+<header class="hero">
+  <div class="id">
+    <img src="img/photo.png" alt="Portrait of Saripudin">
+    <h1>Saripudin</h1>
+    <p class="role">Principal AI Engineer at Datasaur</p>
+    <p>I build AI agents that read, check, and act on long business documents for teams in healthcare, legal, and other regulated fields. Most of my time goes to what decides whether an agent can be trusted in production: how it is evaluated, how it handles sensitive data, and how it runs once real users depend on it.</p>
+    <p>Based in Indonesia.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/saripudin/">LinkedIn</a>
+      <a href="https://github.com/spdin">GitHub</a>
+    </div>
+  </div>
+  <div class="loop">
+    <div class="fig"><svg id="loop" role="img" aria-label="Block diagram: documents enter a summing junction, pass through an orchestrator agent and its sub-agents and tools to a result. An evaluator measures the result and feeds the error back to the junction."></svg></div>
+    <p class="cap">I trained as a control engineer, and I still draw agents this way. The evaluator closes the loop: its error signal is what the next version gets better from.</p>
+  </div>
+</header>
 
-		<div id="contactDetails" class="quickFade delayFour">
-			<ul>
-				<li><a href="mailto:saripudin@konvergen.ai" target="_blank">saripudin [at] konvergen [dot] ai</a></li>
-				<li><a href="https://spdin.github.io">spdin.github.io</a></li>
-			<!--	<li>m: 01234567890</li>-->
-			</ul>
-		</div>
-		<div class="clear"></div>
-	</div>
+<section class="band" id="work"><div class="wrap">
+  <h2>What I work on</h2>
+  <p class="lede">Agent systems for document-heavy, regulated work, from the first prototype to the version that runs every day.</p>
+  <div class="areas">
+    <article class="area"><h3>Agentic document workflows</h3><p>Orchestrator and sub-agent designs that extract, verify, and audit information across long, messy documents. Lately that means replacing rule-based steps with sub-agents where the rules keep breaking.</p><span class="k">Agents, tool use, document AI</span></article>
+    <article class="area"><h3>Browser agents</h3><p>Tools that let an agent drive a real browser: reading the page through its accessibility tree, finding elements from a screenshot, and working inside iframes, so it can fill in the web systems people use every day.</p><span class="k">Browser automation, visual grounding</span></article>
+    <article class="area"><h3>Evaluation</h3><p>Harnesses that grade agent runs, schemas for reviewing and labeling agent traces, and answer-correctness checks that run before a change ships.</p><span class="k">Agent evals, trace review, LLM judges</span></article>
+    <article class="area"><h3>Privacy by default</h3><p>Detecting and masking personal and health information in text and PDFs, with pluggable detectors from rule-based recognizers to GLiNER models, so sensitive data is gone before a model or a reviewer sees it.</p><span class="k">PII and PHI masking, NER, PDF redaction</span></article>
+    <article class="area"><h3>Models and serving</h3><p>Tracking new open-weight models, serving them on our own GPUs, and testing when a small fine-tuned model can replace a large general one.</p><span class="k">Open-weight LLMs, model selection, post-training</span></article>
+    <article class="area"><h3>Leading AI engineers</h3><p>I lead the AI engineering track: planning, design and code reviews, mentoring two engineers, and running the take-home part of our hiring.</p><span class="k">Technical direction, mentoring, hiring</span></article>
+  </div>
+</div></section>
 
-	<div id="mainArea" class="quickFade delayFive">
-		<section>
-			<article>
-				<div class="sectionTitle">
-					<h1>Personal Profile</h1>
-				</div>
+<section class="band path" id="path">
+  <div><h2>Path</h2><p class="lede">Control systems and robotics first, drones and embedded software next, then computer vision, and now language models and agents.</p></div>
+  <ol class="tl">
+    <li class="now"><time>Mar 2022 to now</time><h3>Principal AI Engineer, Datasaur</h3><p>Started on machine learning for data labeling: data programming and LLM-assisted labeling. Moved to building agents for enterprise document workflows, and now lead AI engineering.</p></li>
+    <li><time>May 2019 to Feb 2022</time><h3>AI Engineer, Konvergen.AI</h3><p>Built deep learning models that read images and scanned documents and pull structured data out of them.</p></li>
+    <li><time>Aug 2017 to Jan 2019</time><h3>Research and lab assistant, Institut Teknologi Bandung</h3><p>Wrote C++ software for an electro-optical targeting system on an embedded single-board computer, for the KFX-IFX jet fighter program. Before that, ran digital control lab sessions for students.</p></li>
+    <li><time>Jan 2014 to Dec 2016</time><h3>Research Engineer, Center for Robotics and Intelligent Machine, Surya University</h3><p>Designed and built multirotor drones for surveillance, mapping, tethered monitoring, and pesticide spraying, and worked on endurance, payload, and hybrid solar and engine power. Showed the work at Indo Defence 2014.</p></li>
+    <li><time>Aug 2013 to Dec 2013</time><h3>Software Engineer, PRASIMAX</h3><p>Firmware for a vehicle information device on an RTOS, plus desktop simulation software for a heavy-equipment monitoring system.</p></li>
+    <li><time>2017 to 2019</time><h3>MSc, Institut Teknologi Bandung</h3><p>Control Engineering and Intelligent Systems.</p></li>
+    <li><time>2009 to 2013</time><h3>BEng, Universitas Indonesia</h3><p>Electrical Engineering, majoring in control systems. Lab assistant at the control laboratory from 2011.</p></li>
+  </ol>
+</section>
 
-				<div class="sectionContent">
-					<p>Recent graduate from Bandung Institute of Technology with specialization in Control Engineering and Intelligent System.
-</br></br>
-							Experienced in developing and analyzing system model, designing control system, building hardware and software as well as embedded system using various platform. Seeking opportunities in research and technology area, including data analysis and modelling, machine learning, software engineering, and embedded system.</p>
-				</div>
-			</article>
-			<div class="clear"></div>
-		</section>
+<section class="band two" id="toolbox">
+  <div>
+    <h2>Toolbox</h2>
+    <p class="lede">What I reach for most days.</p>
+    <ul class="tools">
+      <li>TypeScript</li><li>Python</li><li>Node.js</li><li>Vercel AI SDK</li><li>MCP</li><li>Claude, GPT, Gemini, and open-weight models</li><li>Amazon Bedrock</li><li>LiteLLM</li><li>Langfuse</li><li>Fastify</li><li>Zod</li><li>Vitest</li><li>Nx and pnpm</li><li>Presidio</li><li>GLiNER</li><li>Docker</li><li>AWS and GCP</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Earlier toolbox</h2>
+    <p class="lede">From the robotics and computer vision years, still useful when a problem gets close to hardware or pixels.</p>
+    <ul class="tools">
+      <li>Deep learning for images</li><li>C/C++</li><li>Microcontrollers</li><li>RTOS firmware</li><li>MATLAB</li><li>Control system design</li><li>Multirotor drones</li>
+    </ul>
+  </div>
+</section>
 
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Say hello</h2><small>Happy to talk about agents, evaluation, or AI engineering teams.</small></div>
+  <div class="links"><a href="https://www.linkedin.com/in/saripudin/">LinkedIn</a><a href="https://github.com/spdin">GitHub</a></div>
+</div></footer>
 
-		<section>
-			<div class="sectionTitle">
-				<h1>Work Experience</h1>
-			</div>
-			
-			<div class="sectionContent">
-				<article>
-					<h2>Artificial Intelligence Engineer, Konvergen.AI</h2>
-					<p class="subDetails">May 2019 – Present</p>
-					<p>
-						 Design and developed deep learning model for Image Processing application
-					</p>
-				</article>
-
-			</div>
-
-			<div class="sectionContent">
-				<article>
-					<h2>Research Assistant at Advanced Robotics Laboratory, School of Electrical Engineering and Informatics, Bandung Institute of Technology</h2>
-					<p class="subDetails">Feb 2018 – Jan 2019</p>
-					<p>
-						  Making research proposal, methodology, engineering documentation and publication;
-							Research and Development for Electro-Optical Targetting System (EOTS) for KFX-IFX Jet-Fighter;
-							Created application program for EOTS using C++ Language Programming on VPX58 Curtiss-Wright SBC with Windows 7 Embedded;
-							Periodic project documentation and reports every month to project manager and research supervisor
-					</p>
-				</article>
-
-			</div>
-			<div class="clear"></div>
-		</section>
-
-
-		<section>
-			<div class="sectionTitle">
-				<h1>Key Skills</h1>
-			</div>
-
-			<div class="sectionContent">
-				<ul class="keySkills">
-					<li>Python</li>
-					<li>MySQL</li>
-					<li>PHP</li>
-					<li>MATLAB</li>
-					<li>C/C++</li>
-					<li>Javascript</li>
-					<li>Microcontroller</li>
-				</ul>
-			</div>
-			<div class="clear"></div>
-		</section>
-
-
-		<section>
-			<div class="sectionTitle">
-				<h1>Education</h1>
-			</div>
-
-			<div class="sectionContent">
-				<article>
-					<h2>Bandung Institute of Technology</h2>
-					<p class="subDetails">Master Degree (Jan 2017 – Mar 2019)</p>
-					<p>School of Electrical Engineering and Informatics</br>Control Engineering and Intelligent Systems</p>
-				</article>
-
-				<article>
-					<h2>University of Indonesia</h2>
-					<p class="subDetails">Bachelor Degree (Aug 2009 – Jul 2013)</p>
-					<p>Electrical Engineering</br>Majoring Control System</p>
-				</article>
-			</div>
-			<div class="clear"></div>
-		</section>
-
-	</div>
-</div>
-<script type="text/javascript">
-var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
-var pageTracker = _gat._getTracker("UA-3753241-1");
-pageTracker._initData();
-pageTracker._trackPageview();
+<script>
+{
+const s=document.getElementById('loop');
+const NS='http://www.w3.org/2000/svg';
+const box=(x,y,w,h,a,b,fill)=>{const m=fill==='var(--mint)',c1=m?'#0b0b0b':'var(--ink)',c2=m?'#2c4a38':'var(--soft)';return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="var(--ink)" stroke-width="2"/><text class="t" x="${x+w/2}" y="${y+h/2-(b?4:-5)}" text-anchor="middle" style="fill:${c1}">${a}</text>${b?`<text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" style="fill:${c2}">${b}</text>`:''}`};
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const arrow='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+  let o=arrow,path;
+  if(W>=520){
+    const y=H*.36,bh=64,r=16,sx=W*.13,ox=W*.25,ow=W*.24,tx=W*.55,tw=W*.24,fx=W*.86,fy=H*.78,ew=W*.26,ex=W*.5-ew/2;
+    o+=`<text x="0" y="${y-14}">Documents</text><line x1="0" y1="${y}" x2="${sx-r}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=`<circle cx="${sx}" cy="${y}" r="${r}" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><text x="${sx}" y="${y+5}" text-anchor="middle" style="fill:#0b0b0b">Σ</text>`;
+    o+=`<line x1="${sx+r}" y1="${y}" x2="${ox}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=box(ox,y-bh/2,ow,bh,'Orchestrator','agent','var(--bg)');
+    o+=`<line x1="${ox+ow}" y1="${y}" x2="${tx}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=box(tx,y-bh/2,tw,bh,'Sub-agents','and tools','var(--bg)');
+    o+=`<line x1="${tx+tw}" y1="${y}" x2="${W-2}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${W-2}" y="${y-14}" text-anchor="end">Result</text>`;
+    o+=`<path d="M${fx} ${y}V${fy}H${ex+ew}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=box(ex,fy-bh/2,ew,bh,'Evaluator','evals, traces, review','var(--mint)');
+    o+=`<path d="M${ex} ${fy}H${sx}V${y+r}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${sx+8}" y="${y+r+18}">−</text><text x="${(sx+ex)/2}" y="${fy-10}" text-anchor="middle" style="fill:var(--soft)">error</text>`;
+    path=`M${sx} ${y}H${fx}V${fy}H${sx}Z`;
+  }else{
+    const cx=W*.36,bw=Math.min(W*.56,220),bh=56,r=16,ex=W*.84,ew=Math.min(W*.3,120);
+    const sy=46,oy=104,ty=196,ry=H-10,fy=ty+bh+28;
+    o+=`<text x="${cx}" y="16" text-anchor="middle">Documents</text><line x1="${cx}" y1="22" x2="${cx}" y2="${sy-r}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=`<circle cx="${cx}" cy="${sy}" r="${r}" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><text x="${cx}" y="${sy+5}" text-anchor="middle" style="fill:#0b0b0b">Σ</text>`;
+    o+=`<line x1="${cx}" y1="${sy+r}" x2="${cx}" y2="${oy}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=box(cx-bw/2,oy,bw,bh,'Orchestrator','agent','var(--bg)');
+    o+=`<line x1="${cx}" y1="${oy+bh}" x2="${cx}" y2="${ty}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=box(cx-bw/2,ty,bw,bh,'Sub-agents','and tools','var(--bg)');
+    o+=`<line x1="${cx}" y1="${ty+bh}" x2="${cx}" y2="${ry-18}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${cx}" y="${ry}" text-anchor="middle">Result</text>`;
+    const ey=(sy+fy)/2-bh/2;
+    o+=`<path d="M${cx} ${fy}H${ex}V${ey+bh}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+    o+=box(ex-ew/2,ey,ew,bh,'Evaluator','','var(--mint)');
+    o+=`<path d="M${ex} ${ey}V${sy}H${cx+r}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${cx+r+4}" y="${sy-8}">−</text>`;
+    path=`M${cx} ${sy}V${fy}H${ex}V${sy}Z`;
+  }
+  o+=`<circle class="tok" r="6" fill="#e0457b"><animateMotion dur="7s" repeatCount="indefinite" path="${path}"/></circle>`;
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
 </script>
 </body>
 </html>
