@@ -67,6 +67,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;
 footer h2{margin:0}
 footer small{display:block;font-size:13px;margin-top:6px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:230px}}
 @media(prefers-reduced-motion:reduce){.tok{display:none}}
 </style>
 </head>
@@ -100,7 +101,7 @@ footer small{display:block;font-size:13px;margin-top:6px}
     <article class="area"><h3>Evaluation</h3><p>Harnesses that grade agent runs, schemas for reviewing and labeling agent traces, and answer-correctness checks that run before a change ships.</p><span class="k">Agent evals, trace review, LLM judges</span></article>
     <article class="area"><h3>Privacy by default</h3><p>Detecting and masking personal and health information in text and PDFs, with pluggable detectors from rule-based recognizers to GLiNER models, so sensitive data is gone before a model or a reviewer sees it.</p><span class="k">PII and PHI masking, NER, PDF redaction</span></article>
     <article class="area"><h3>Models and serving</h3><p>Tracking new open-weight models, serving them on our own GPUs, and testing when a small fine-tuned model can replace a large general one.</p><span class="k">Open-weight LLMs, model selection, post-training</span></article>
-    <article class="area"><h3>Leading AI engineers</h3><p>I lead the AI engineering track: planning, design and code reviews, mentoring two engineers, and running the take-home part of our hiring.</p><span class="k">Technical direction, mentoring, hiring</span></article>
+    <article class="area"><h3>Leading AI engineers</h3><p>I lead the AI engineering track: planning, design and code reviews, mentoring engineers, and running the take-home part of our hiring.</p><span class="k">Technical direction, mentoring, hiring</span></article>
   </div>
 </div></section>
 
@@ -143,42 +144,28 @@ footer small{display:block;font-size:13px;margin-top:6px}
 {
 const s=document.getElementById('loop');
 const NS='http://www.w3.org/2000/svg';
-const box=(x,y,w,h,a,b,fill)=>{const m=fill==='var(--mint)',c1=m?'#0b0b0b':'var(--ink)',c2=m?'#2c4a38':'var(--soft)';return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="var(--ink)" stroke-width="2"/><text class="t" x="${x+w/2}" y="${y+h/2-(b?4:-5)}" text-anchor="middle" style="fill:${c1}">${a}</text>${b?`<text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" style="fill:${c2}">${b}</text>`:''}`};
+const box=(x,y,w,h,a,b,fill)=>{const m=fill==='var(--mint)',c1=m?'#0b0b0b':'var(--ink)',c2=m?'#2c4a38':'var(--soft)';return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="var(--ink)" stroke-width="2"/><text class="t" data-w="${w-14}" x="${x+w/2}" y="${y+h/2-(b?4:-5)}" text-anchor="middle" style="fill:${c1}">${a}</text>${b?`<text data-w="${w-14}" x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" style="fill:${c2}">${b}</text>`:''}`};
+const ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const arrow='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
-  let o=arrow,path;
-  if(W>=520){
-    const y=H*.36,bh=64,r=16,sx=Math.max(W*.13,104),ox=W*.25,ow=W*.24,tx=W*.55,tw=W*.24,fx=W*.86,fy=H*.78,ew=W*.26,ex=W*.5-ew/2;
-    o+=`<text x="0" y="${y-14}">Documents</text><line x1="0" y1="${y}" x2="${sx-r}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=`<circle cx="${sx}" cy="${y}" r="${r}" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><text x="${sx}" y="${y+5}" text-anchor="middle" style="fill:#0b0b0b">Σ</text>`;
-    o+=`<line x1="${sx+r}" y1="${y}" x2="${ox}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=box(ox,y-bh/2,ow,bh,'Orchestrator','agent','var(--bg)');
-    o+=`<line x1="${ox+ow}" y1="${y}" x2="${tx}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=box(tx,y-bh/2,tw,bh,'Sub-agents','and tools','var(--bg)');
-    o+=`<line x1="${tx+tw}" y1="${y}" x2="${W-2}" y2="${y}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${W-2}" y="${y-14}" text-anchor="end">Result</text>`;
-    o+=`<path d="M${fx} ${y}V${fy}H${ex+ew}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=box(ex,fy-bh/2,ew,bh,'Evaluator','evals, traces, review','var(--mint)');
-    o+=`<path d="M${ex} ${fy}H${sx}V${y+r}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${sx+8}" y="${y+r+18}">−</text><text x="${(sx+ex)/2}" y="${fy-10}" text-anchor="middle" style="fill:var(--soft)">error</text>`;
-    path=`M${sx} ${y}H${fx}V${fy}H${sx}Z`;
-  }else{
-    const bw=Math.min(W*.52,210),cx=bw/2+2,ew=Math.min(W*.34,130),ex=W-ew/2-2,bh=56,r=16;
-    const top=Math.max(0,(H-340)/2),sy=top+68,oy=top+114,ty=top+198,fy=ty+bh+26,ry=top+332;
-    const ey=(oy+ty+bh)/2-bh/2;
-    o+=`<text x="${cx}" y="${top+16}" text-anchor="middle">Documents</text><line x1="${cx}" y1="${top+28}" x2="${cx}" y2="${sy-r}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=`<circle cx="${cx}" cy="${sy}" r="${r}" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><text x="${cx}" y="${sy+5}" text-anchor="middle" style="fill:#0b0b0b">Σ</text>`;
-    o+=`<line x1="${cx}" y1="${sy+r}" x2="${cx}" y2="${oy}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=box(cx-bw/2,oy,bw,bh,'Orchestrator','agent','var(--bg)');
-    o+=`<line x1="${cx}" y1="${oy+bh}" x2="${cx}" y2="${ty}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=box(cx-bw/2,ty,bw,bh,'Sub-agents','and tools','var(--bg)');
-    o+=`<line x1="${cx}" y1="${ty+bh}" x2="${cx}" y2="${ry-22}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${cx}" y="${ry}" text-anchor="middle">Result</text>`;
-    o+=`<path d="M${cx} ${fy}H${ex}V${ey+bh}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
-    o+=box(ex-ew/2,ey,ew,bh,'Evaluator','','var(--mint)');
-    o+=`<path d="M${ex} ${ey}V${sy}H${cx+r}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${cx+r+12}" y="${sy+24}" style="font-size:18px">−</text><text x="${(cx+ex)/2+8}" y="${fy+20}" text-anchor="middle" style="fill:var(--soft)">error</text>`;
-    path=`M${cx} ${sy}V${fy}H${ex}V${sy}Z`;
-  }
+  const n=W<520;
+  const r=n?13:16,bh=n?52:64,y=H*(n?.3:.36),fy=H*(n?.78:.78),lab=n?28:14;
+  const sx=n?Math.max(W*.15,46):Math.max(W*.13,104);
+  const ox=n?sx+r+18:W*.25,end=n?W-40:W*.79,gap=n?18:W*.06;
+  const bw=(end-ox-gap)/2,tx=ox+bw+gap,fx=n?W-22:W*.86;
+  const ew=n?Math.min(W*.44,170):W*.26,ex=(n?(sx+fx)/2:W*.5)-ew/2;
+  let o='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+  o+=`<text x="0" y="${y-lab}">Documents</text>`+ln(0,y,sx-r,y);
+  o+=`<circle cx="${sx}" cy="${y}" r="${r}" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><text x="${sx}" y="${y+5}" text-anchor="middle" style="fill:#0b0b0b">Σ</text>`;
+  o+=ln(sx+r,y,ox,y)+box(ox,y-bh/2,bw,bh,'Orchestrator','agent','var(--bg)');
+  o+=ln(ox+bw,y,tx,y)+box(tx,y-bh/2,bw,bh,'Sub-agents','and tools','var(--bg)');
+  o+=ln(tx+bw,y,W-2,y)+`<text x="${W-2}" y="${y-lab}" text-anchor="end">Result</text>`;
+  o+=`<path d="M${fx} ${y}V${fy}H${ex+ew}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>`;
+  o+=box(ex,fy-bh/2,ew,bh,'Evaluator','evals, traces, review','var(--mint)');
+  o+=`<path d="M${ex} ${fy}H${sx}V${y+r}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${sx+8}" y="${y+r+18}" style="font-size:18px">−</text>${ex-sx>64?`<text x="${(sx+ex)/2}" y="${fy-10}" text-anchor="middle" style="fill:var(--soft)">error</text>`:''}`;
   s.innerHTML=o;
-  const t=document.createElementNS(NS,'circle');t.setAttribute('class','tok');t.setAttribute('r','6');t.setAttribute('fill','#e0457b');t.innerHTML=`<animateMotion dur="7s" repeatCount="indefinite" path="${path}"/>`;s.insertBefore(t,s.children[1]);
+  for(const t of s.querySelectorAll('text[data-w]')){const w=+t.dataset.w,l=t.getComputedTextLength();if(l>w)t.style.fontSize=Math.max(10,14*w/l).toFixed(1)+'px';}
+  const t=document.createElementNS(NS,'circle');t.setAttribute('class','tok');t.setAttribute('r','6');t.setAttribute('fill','#e0457b');t.innerHTML=`<animateMotion dur="7s" repeatCount="indefinite" path="M${sx} ${y}H${fx}V${fy}H${sx}Z"/>`;s.insertBefore(t,s.children[1]);
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
